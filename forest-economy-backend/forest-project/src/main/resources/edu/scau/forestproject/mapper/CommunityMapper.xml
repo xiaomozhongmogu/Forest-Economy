@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.scau.forestproject.mapper.CommunityMapper">
+
+
+    <select id="getPostList" resultType="edu.scau.forestproject.pojo.community.Post">
+        SELECT
+            c.id,
+            c.title,
+            c.content,
+            u.username AS author,
+            c.postDate AS postDate,
+            c.authorId
+        FROM
+            Community c
+                JOIN
+            User u ON c.authorId = u.id
+        ORDER BY c.postDate DESC
+    </select>
+</mapper>

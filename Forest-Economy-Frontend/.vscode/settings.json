@@ -1,0 +1,7 @@
+// .vscode/settings.json
+{
+  "editor.formatOnSave": false, // 关闭 VS Code 自带的格式化
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit" // 在保存时，只运行 ESLint 的修复命令
+  }
+}

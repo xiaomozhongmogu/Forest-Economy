@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.scau.forestproject.mapper.DataManagementMapper">
+    <insert id="insertPlot" statementType="CALLABLE">
+        CALL CreatePlotAndBindCrop(
+                #{id},
+                #{coordinate},
+                #{username},
+                #{plotName},
+                #{cropName}
+             )
+    </insert>
+
+
+    <update id="updateUserInfo">
+        UPDATE User
+             <set>
+                <if test="username != null">
+                username = #{username},
+                </if>
+                <if test="phoneNumber != null">
+                phoneNumber = #{phoneNumber},
+                </if>
+                <if test="residenceAddress != null">
+                residenceAddress = #{residenceAddress},
+                </if>
+             </set>
+           WHERE id = #{id};
+    </update>
+
+
+    <update id="updatePlotInfo">
+        UPDATE ProductionPlot
+        left join User on ProductionPlot.user_id = User.id
+        left join ProductionPlot_has_Crop on ProductionPlot.id = ProductionPlot_has_Crop.ProductionPlot_id
+        left join Crop on ProductionPlot_has_Crop.Crop_id = Crop.id
+            <set>
+                <if test="plotName != null">
+                    ProductionPlot.plotName = #{plotName},
+                </if>
+                <if test="cropName != null">
+                    ProductionPlot_has_Crop.Crop_id = (SELECT id FROM Crop WHERE cropName = #{cropName}),
+                </if>
+                <if test="coordinate != null">
+                    ProductionPlot.coordinate = ST_GeomFromGeoJSON(#{coordinate}),
+                </if>
+            </set>
+        WHERE ProductionPlot.id = #{id};
+    </update>
+
+
+    <select id="getUserList" resultType="edu.scau.forestproject.pojo.user.User">
+        SELECT
+        u.*,
+        -- 使用 CAST 函数将 GROUP_CONCAT 的结果显式转换为字符类型
+        CAST(GROUP_CONCAT(DISTINCT c.cropName SEPARATOR ', ') AS CHAR) AS cropName
+        FROM
+        User u
+        LEFT JOIN
+        ProductionPlot pp ON u.id = pp.user_id
+        LEFT JOIN
+        ProductionPlot_has_Crop phc ON pp.id = phc.ProductionPlot_id
+        LEFT JOIN
+        Crop c ON phc.Crop_id = c.id
+        <where>
+            <if test="username != null and username != ''">
+                u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="phoneNumber != null and phoneNumber != ''">
+                AND u.phoneNumber LIKE CONCAT('%', #{phoneNumber}, '%')
+            </if>
+        </where>
+        GROUP BY
+        u.id
+    </select>
+
+    <select id="getPlotList" resultType="edu.scau.forestproject.pojo.plot.ProductionPlot">
+        SELECT
+        pp.id,
+        pp.plotName,
+        ST_AsGeoJSON(pp.coordinate) AS coordinate,
+        u.username,
+        CAST(GROUP_CONCAT(DISTINCT c.cropName SEPARATOR ', ') AS CHAR) AS cropName
+        FROM
+        ProductionPlot pp
+        LEFT JOIN
+        User u ON pp.user_id = u.id
+        LEFT JOIN
+        ProductionPlot_has_Crop phc ON pp.id = phc.ProductionPlot_id
+        LEFT JOIN
+        Crop c ON phc.Crop_id = c.id
+        <where>
+            <if test="id != null and id != ''">
+                pp.id = #{id}
+            </if>
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+        </where>
+        GROUP BY
+        pp.id
+
+        <if test="cropName != null and cropName != ''">
+            HAVING cropName LIKE CONCAT('%', #{cropName}, '%')
+        </if>
+    </select>
+
+    <select id="getCropList" resultType="edu.scau.forestproject.pojo.crop.Crop">
+        SELECT
+        c.id,
+        c.cropName,
+        c.otherName,
+        c.description,
+        COALESCE(SUM(pc.yield), 0) AS cropQuantity
+        FROM
+        Crop c
+        LEFT JOIN
+        ProductionPlot_has_Crop pc ON c.id = pc.Crop_id
+        <where>
+            <if test="cropName != null and cropName != ''">
+                (c.cropName LIKE CONCAT('%', #{cropName}, '%') OR c.otherName LIKE CONCAT('%', #{cropName}, '%'))
+            </if>
+        </where>
+        GROUP BY
+        c.id, c.cropName, c.otherName, c.description
+    </select>
+
+
+    <select id="getCropDetailList" resultType="edu.scau.forestproject.pojo.crop.Crop">
+        SELECT
+            pp.plotName,         -- 地块名称
+            u.username,          -- 负责人(农户)名称
+            u.phoneNumber,       -- 负责人电话
+            pc.yield             -- 该地块上该作物的产量
+        FROM
+            ProductionPlot_has_Crop pc
+                JOIN
+            ProductionPlot pp ON pc.ProductionPlot_id = pp.id
+                JOIN
+            `User` u ON pp.user_id = u.id
+        WHERE
+            pc.Crop_id = #{cropId}
+    </select>
+
+</mapper>
