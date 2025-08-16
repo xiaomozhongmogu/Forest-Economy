@@ -65,6 +65,7 @@
         LEFT JOIN
         Crop c ON phc.Crop_id = c.id
         <where>
+            u.type != 3
             <if test="username != null and username != ''">
                 u.username LIKE CONCAT('%', #{username}, '%')
             </if>

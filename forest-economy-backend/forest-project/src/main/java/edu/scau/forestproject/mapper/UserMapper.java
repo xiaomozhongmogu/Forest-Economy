@@ -1,10 +1,7 @@
 package edu.scau.forestproject.mapper;
 
 import edu.scau.forestproject.pojo.user.User;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.time.LocalDate;
 
@@ -16,6 +13,7 @@ public interface UserMapper {
     User selectByUsernameOrPhonenumberAndPassword(User user);
 
     @Delete("DELETE FROM User WHERE id = #{id}")
+//    @Update("UPDATE User SET type = 3 WHERE id = #{id}")
     void deleteByID(Integer id);
 
     @Insert("INSERT INTO User (username, phoneNumber, password, registrationDate) VALUES (#{user.username}, #{user.phoneNumber}, #{user.password}, #{registrationDate})")

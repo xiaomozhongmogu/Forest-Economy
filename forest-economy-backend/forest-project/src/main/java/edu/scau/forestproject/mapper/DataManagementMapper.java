@@ -7,6 +7,7 @@ import edu.scau.forestproject.pojo.user.User;
 import edu.scau.forestproject.pojo.user.UserQueryParam;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -15,7 +16,8 @@ public interface DataManagementMapper {
 
     List<User> getUserList(UserQueryParam userQueryParam);
 
-    @Delete("DELETE FROM User WHERE id = #{id}")
+//    @Delete("DELETE FROM User WHERE id = #{id}")
+    @Update("UPDATE User SET type = 3 WHERE id = #{id}")
     void deleteByUserId(Integer id);
 
     List<ProductionPlot> getPlotList(PlotQueryParam plotQueryParam);
