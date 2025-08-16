@@ -2,9 +2,9 @@ import { ref } from 'vue'
 
 // API配置
 const apiConfig = {
-  apiKey: import.meta.env.VITE_XAI_API_KEY,
-  apiEndpoint: 'https://api.x.ai/v1/chat/completions',
-  model: 'grok-3-latest',
+  apiKey: import.meta.env.VITE_API_KEY,
+  apiEndpoint: import.meta.env.VITE_API_ENDPOINT,
+  model: import.meta.env.VITE_MODEL,
 }
 
 export function useXaiApi() {
