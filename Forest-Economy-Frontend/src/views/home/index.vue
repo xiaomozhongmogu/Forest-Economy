@@ -87,7 +87,7 @@ import { useRoute } from 'vue-router'
 import { ArrowUp, Search, Right } from '@element-plus/icons-vue'
 // 导入API方法
 import { getConversationHistory, postMessage, postConversation } from '@/api/chat'
-import { useXaiApi } from '@/composables/useXaiApi'
+import { useAiApi } from '@/composables/useAiApi'
 
 import { useUserStore } from '@/stores/userStore'
 import { useChatStore } from '@/stores/chatStore'
@@ -99,7 +99,7 @@ const loading = ref(false)
 const route = useRoute()
 const userStore = useUserStore()
 const chatStore = useChatStore()
-const { callXaiApi, generateTitle } = useXaiApi()
+const { callAiApi, generateTitle } = useAiApi()
 
 const chatHistory = ref([]) // 聊天记录
 const conversationId = ref(null) // 当前对话的ID，核心状态
@@ -170,7 +170,7 @@ const sendMessage = async () => {
       }
 
       // 2. 调用AI获取回复
-      const aiResponse = await callXaiApi(userContent)
+      const aiResponse = await callAiApi(userContent)
 
       // 3. 将AI回复发送到后端
       const aiMessageData = {
@@ -230,7 +230,7 @@ const sendMessage = async () => {
       }
 
       // 4. 调用AI获取回复
-      const aiResponse = await callXaiApi(userContent)
+      const aiResponse = await callAiApi(userContent)
 
       // 5. 将AI回复发送到后端
       const aiMessageData = {
