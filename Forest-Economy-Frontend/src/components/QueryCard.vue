@@ -13,15 +13,15 @@
 
 <script setup>
 // 定义组件可以向外触发的事件
-const emit = defineEmits(['query', 'reset']);
+const emit = defineEmits(['query', 'reset'])
 
 const handleQuery = () => {
-  emit('query'); // 触发查询事件
-};
+  emit('query') // 触发查询事件
+}
 
 const handleReset = () => {
-  emit('reset'); // 触发重置事件
-};
+  emit('reset') // 触发重置事件
+}
 </script>
 
 <style scoped>

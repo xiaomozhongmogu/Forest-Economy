@@ -16,33 +16,33 @@
 </template>
 
 <script setup>
-import { EditPen } from '@element-plus/icons-vue';
+import { EditPen } from '@element-plus/icons-vue'
 
 // 1. 定义组件可以接收的外部属性 (props)
 defineProps({
   title: {
     type: String,
     required: true, // 标题是必需的
-    default: '页面标题'
+    default: '页面标题',
   },
   description: {
     type: String,
     required: true,
-    default: '页面描述信息'
+    default: '页面描述信息',
   },
   buttonText: {
     type: String, // 按钮文字不是必需的，如果没有传，则不显示按钮
-    default: ''
-  }
-});
+    default: '',
+  },
+})
 
 // 2. 定义组件可以向外触发的事件 (emits)
-const emit = defineEmits(['button-click']);
+const emit = defineEmits(['button-click'])
 
 // 3. 内部方法，当按钮被点击时，触发向外的 'button-click' 事件
 const onButtonClick = () => {
-  emit('button-click');
-};
+  emit('button-click')
+}
 </script>
 
 <style scoped>

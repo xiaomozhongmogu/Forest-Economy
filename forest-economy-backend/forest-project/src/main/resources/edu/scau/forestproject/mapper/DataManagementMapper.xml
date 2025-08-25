@@ -67,7 +67,7 @@
         <where>
             u.type != 3
             <if test="username != null and username != ''">
-                u.username LIKE CONCAT('%', #{username}, '%')
+                AND u.username LIKE CONCAT('%', #{username}, '%')
             </if>
             <if test="phoneNumber != null and phoneNumber != ''">
                 AND u.phoneNumber LIKE CONCAT('%', #{phoneNumber}, '%')
