@@ -38,12 +38,12 @@ public class UserServiceImpl implements UserService {
 
 //    @Transactional(rollbackFor = Exception.class)//事务
     @Override
-    public void delete(Integer id) {
+    public void deleteUser(Integer id) {
         userMapper.deleteByID(id);
     }
 
     @Override
-    public void register(User user) {
+    public void registerUser(User user) {
         LocalDate registrationDate = LocalDate.now();
         userMapper.addUser(user, registrationDate);
     }

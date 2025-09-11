@@ -5,7 +5,7 @@ import edu.scau.forestproject.pojo.community.Post;
 
 public interface CommunityService {
 
-    PageResult<Post> postPage(int page, int pageSize);
+    PageResult<Post> getPostPage(int page, int pageSize);
 
-    void insert(Post post);
+    void createPost(Post post);
 }

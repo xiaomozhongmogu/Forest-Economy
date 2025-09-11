@@ -19,14 +19,14 @@ public class ChatController {
     @PostMapping("/conversation")
     public Result createConversation(@RequestBody Conversation conversation) {
         log.info("Creating conversation {}", conversation);
-        Conversation resCovt = chatService.creatConversation(conversation);
+        Conversation resCovt = chatService.createConversation(conversation);
         return Result.success(resCovt);
     }
 
     @PostMapping("/message")
     public Result createMessage(@RequestBody Message message) {
         log.info("Creating message {}", message);
-        chatService.creatMessage(message);
+        chatService.createMessage(message);
         return Result.success();
     }
 

@@ -21,14 +21,14 @@ public class CommunityController {
         @RequestParam int pageSize
     ) {
         log.info("Get communities for page {}", page);
-        PageResult<Post> communityPageResult = communityService.postPage(page, pageSize);
+        PageResult<Post> communityPageResult = communityService.getPostPage(page, pageSize);
         return Result.success(communityPageResult);
     }
 
     @PostMapping
-    public Result addPost(@RequestBody Post post) {
+    public Result createPost(@RequestBody Post post) {
         log.info("Add post {}", post.getTitle());
-        communityService.insert(post);
+        communityService.createPost(post);
         return Result.success();
     }
 }

@@ -25,7 +25,7 @@ public class DataManagementServiceImpl implements DataManagementService {
 
     //User
     @Override
-    public PageResult<User> userPage(UserQueryParam userQueryParam) {
+    public PageResult<User> getUserPage(UserQueryParam userQueryParam) {
         log.info("开始分页，页码:{}, 每页数量:{}", userQueryParam.getPage(), userQueryParam.getPageSize());
         PageHelper.startPage(userQueryParam.getPage(), userQueryParam.getPageSize());
         List<User> userList = dataManagementMapper.getUserList(userQueryParam);
@@ -57,7 +57,7 @@ public class DataManagementServiceImpl implements DataManagementService {
 
     //Plot
     @Override
-    public PageResult<ProductionPlot> plotPage(PlotQueryParam plotQueryParam) {
+    public PageResult<ProductionPlot> getPlotPage(PlotQueryParam plotQueryParam) {
         log.info("开始分页，页码:{}, 每页数量:{}", plotQueryParam.getPage(), plotQueryParam.getPageSize());
         PageHelper.startPage(plotQueryParam.getPage(), plotQueryParam.getPageSize());
         List<ProductionPlot> plotList = dataManagementMapper.getPlotList(plotQueryParam);
@@ -70,7 +70,7 @@ public class DataManagementServiceImpl implements DataManagementService {
     }
 
     @Override
-    public void insert(ProductionPlot plot) {
+    public void createPlot(ProductionPlot plot) {
         dataManagementMapper.insertPlot(plot);
     }
 
@@ -80,7 +80,7 @@ public class DataManagementServiceImpl implements DataManagementService {
     }
 
     @Override
-    public void delete(Integer id) {
+    public void deletePlot(Integer id) {
         log.info("删除地块id = {} 的 关系表中的数据", id);
         dataManagementMapper.deleteplot_has_crop(id);
         log.info("删除 id = {} 的地块", id);
@@ -90,7 +90,7 @@ public class DataManagementServiceImpl implements DataManagementService {
 
     //Crop
     @Override
-    public PageResult<Crop> cropPage(String cropName, Integer page, Integer pageSize) {
+    public PageResult<Crop> getCropPage(String cropName, Integer page, Integer pageSize) {
         log.info("开始分页，页码:{}, 每页数量:{}", page, pageSize);
         PageHelper.startPage(page, pageSize);
         List<Crop> cropList = dataManagementMapper.getCropList(cropName);
@@ -103,7 +103,7 @@ public class DataManagementServiceImpl implements DataManagementService {
     }
 
     @Override
-    public List<Crop> cropDetails(Integer id) {
+    public List<Crop> getCropDetails(Integer id) {
         log.info("查找作物的种植细节，id = {}", id);
         List<Crop> cropDetailList = dataManagementMapper.getCropDetailList(id);
         return cropDetailList;

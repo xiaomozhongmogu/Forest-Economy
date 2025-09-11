@@ -11,21 +11,21 @@ import java.util.List;
 
 public interface DataManagementService {
 
-    PageResult<User> userPage(UserQueryParam userQueryParam);
+    PageResult<User> getUserPage(UserQueryParam userQueryParam);
 
     void deleteUser(Integer id);//删除用户
 
-    PageResult<ProductionPlot> plotPage(PlotQueryParam plotQueryParam);
+    PageResult<ProductionPlot> getPlotPage(PlotQueryParam plotQueryParam);
 
-    void insert(ProductionPlot plot);
+    void createPlot(ProductionPlot plot);
 
     void updateUser(User user);
 
     void updatePlot(ProductionPlot productionPlot);
 
-    void delete(Integer id);//删除地块
+    void deletePlot(Integer id);//删除地块
 
-    PageResult<Crop> cropPage(String cropName, Integer page, Integer pageSize);
+    PageResult<Crop> getCropPage(String cropName, Integer page, Integer pageSize);
 
-    List<Crop> cropDetails(Integer id);
+    List<Crop> getCropDetails(Integer id);
 }
