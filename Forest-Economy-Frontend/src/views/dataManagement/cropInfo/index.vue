@@ -51,7 +51,7 @@
 import { ref, onMounted, reactive, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { View } from '@element-plus/icons-vue'
-import { queryCropList, queryCropDetailList } from '@/api/crop'
+import { getCropListApi, getCropDetailListApi } from '@/api/crop'
 import PageHeader from '@/components/PageHeader.vue'
 import QueryCard from '@/components/QueryCard.vue'
 
@@ -83,7 +83,7 @@ const getCropList = async () => {
       pageSize: pagination.pageSize,
       cropName: queryForm.value.cropName || undefined,
     }
-    const res = await queryCropList(params)
+    const res = await getCropListApi(params)
     if (res && res.code === 1) {
       cropList.value = res.data.rows
       pagination.total = res.data.total
@@ -127,7 +127,7 @@ const showFarmerDetails = async (row) => {
 
   try {
     // c. 根据作物ID，调用新的API来获取详情数据
-    const res = await queryCropDetailList(row.id)
+    const res = await getCropDetailListApi(row.id)
     if (res && res.code === 1) {
       // d. 将获取到的详情数据赋值给新的响应式变量
       cropDetailsList.value = res.data

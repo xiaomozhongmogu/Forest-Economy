@@ -86,7 +86,11 @@ import { ref, reactive, onMounted, nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowUp, Search, Right } from '@element-plus/icons-vue'
 // 导入API方法
-import { getConversationHistory, postMessage, postConversation } from '@/api/chat'
+import {
+  getConversationHistoryApi,
+  createMessageApi,
+  createConversationApi,
+} from '@/api/chat'
 import { useAiApi } from '@/composables/useAiApi'
 
 import { useUserStore } from '@/stores/userStore'
@@ -164,7 +168,7 @@ const sendMessage = async () => {
         conversationId: conversationId.value,
       }
 
-      const userMessageRes = await postMessage(messageInfo.value)
+      const userMessageRes = await createMessageApi(messageInfo.value)
       if (!userMessageRes || userMessageRes.code !== 1) {
         throw new Error(userMessageRes?.message || '发送用户消息失败')
       }
@@ -179,7 +183,7 @@ const sendMessage = async () => {
         conversationId: conversationId.value,
       }
 
-      const aiMessageRes = await postMessage(aiMessageData)
+      const aiMessageRes = await createMessageApi(aiMessageData)
       if (aiMessageRes && aiMessageRes.code === 1) {
         const aiMessageForUI = {
           type: 'ai',
@@ -208,7 +212,7 @@ const sendMessage = async () => {
         userId: userStore.userInfo.id || 0,
       }
 
-      const conversationRes = await postConversation(conversationInfo.value)
+      const conversationRes = await createConversationApi(conversationInfo.value)
       if (!conversationRes || conversationRes.code !== 1) {
         throw new Error(conversationRes?.message || '创建对话失败')
       }
@@ -224,7 +228,7 @@ const sendMessage = async () => {
         conversationId: newConversationId,
       }
 
-      const userMessageRes = await postMessage(messageInfo.value)
+      const userMessageRes = await createMessageApi(messageInfo.value)
       if (!userMessageRes || userMessageRes.code !== 1) {
         throw new Error(userMessageRes?.message || '发送用户消息失败')
       }
@@ -239,7 +243,7 @@ const sendMessage = async () => {
         conversationId: newConversationId,
       }
 
-      const aiMessageRes = await postMessage(aiMessageData)
+      const aiMessageRes = await createMessageApi(aiMessageData)
       if (aiMessageRes && aiMessageRes.code === 1) {
         const aiMessageForUI = {
           type: 'ai',
@@ -277,7 +281,7 @@ const loadInitialData = async (convId) => {
   conversationTitle.value = ''
 
   try {
-    const res = await getConversationHistory(convId)
+    const res = await getConversationHistoryApi(convId)
 
     if (res && res.code === 1 && Array.isArray(res.data)) {
       if (res.data.length > 0) {

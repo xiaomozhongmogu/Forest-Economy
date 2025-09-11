@@ -85,7 +85,7 @@ import { ref, onMounted, reactive, nextTick } from 'vue'
 import { User, Clock, Loading } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import PageHeader from '@/components/PageHeader.vue'
-import { getCommunityPosts, createPostApi } from '@/api/community.js'
+import { getCommunityPostsApi, createCommunityPostApi } from '@/api/community.js'
 import { formatDateTime } from '@/utils/date.js'
 import { useUserStore } from '@/stores/userStore.js'
 
@@ -126,7 +126,7 @@ const fetchPosts = async (isRefresh = false) => {
   }
 
   try {
-    const res = await getCommunityPosts(page.value, pageSize)
+    const res = await getCommunityPostsApi(page.value, pageSize)
 
     const newPosts = res.data.rows || []
 
@@ -181,7 +181,7 @@ const handleSubmit = () => {
       }
 
       try {
-        const res = await createPostApi(payload)
+        const res = await createCommunityPostApi(payload)
         if (res && res.code) {
           ElMessage.success('帖子发布成功！')
           dialogVisible.value = false

@@ -92,7 +92,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { EditPen, Delete, MapLocation } from '@element-plus/icons-vue'
 import PageHeader from '@/components/PageHeader.vue'
 import QueryCard from '@/components/QueryCard.vue'
-import { queryPlotList, addPlot, editPlot, deletePlot } from '@/api/plot'
+import { getPlotListApi, createPlotApi, updatePlotApi, deletePlotApi } from '@/api/plot'
 
 // --- 响应式状态 ---
 
@@ -199,7 +199,7 @@ const handleSubmit = () => {
           payload.coordinate = coordinateString
 
           // 3. 调用更新接口
-          const res = await editPlot(payload)
+          const res = await updatePlotApi(payload)
           if (res && res.code === 1) {
             ElMessage.success('地块信息更新成功！')
           } else {
@@ -213,7 +213,7 @@ const handleSubmit = () => {
 
           // 2. 调用新增接口 (这里的逻辑你已经有了，保持不变)
           // 注意：此处是调用你之前创建的存储过程
-          const res = await addPlot(payload)
+          const res = await createPlotApi(payload)
           if (res && res.code === 1) {
             ElMessage.success('地块信息新增成功！')
           } else {
@@ -248,7 +248,7 @@ const getPlotList = async () => {
       username: queryForm.value.username || undefined,
       cropName: queryForm.value.cropName || undefined,
     }
-    const res = await queryPlotList(params)
+    const res = await getPlotListApi(params)
     if (res && res.data) {
       plotList.value = res.data.rows
       pagination.total = res.data.total
@@ -285,7 +285,7 @@ const confirmDelete = (row) => {
         instance.confirmButtonText = '删除中...'
         try {
           // 4. 调用后端API执行删除
-          const res = await deletePlot(row.id)
+          const res = await deletePlotApi(row.id)
           if (res && res.code === 1) {
             ElMessage.success('删除地块成功！')
             // 5. 成功后刷新列表，并关闭弹窗

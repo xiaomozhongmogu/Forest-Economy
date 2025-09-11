@@ -82,7 +82,7 @@
 import { ref, onMounted, reactive, nextTick } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { EditPen, Delete } from '@element-plus/icons-vue'
-import { queryFarmerList, editFarmerApi, deleteFarmerApi } from '@/api/farmer'
+import { getFarmerListApi, updateFarmerApi, deleteFarmerApi } from '@/api/farmer'
 import { registerApi } from '@/api/register'
 
 // 查询表单的数据模型
@@ -199,7 +199,7 @@ const getFarmerList = async () => {
 
     console.log('正在发送查询请求，参数为:', params)
 
-    const res = await queryFarmerList(params)
+    const res = await getFarmerListApi(params)
 
     if (res && res.data) {
       farmerList.value = res.data.rows
@@ -228,7 +228,7 @@ const addFarmer = async () => {
 }
 
 const editFarmer = async () => {
-  const res = await editFarmerApi({
+  const res = await updateFarmerApi({
     id: currentFarmerForm.value.id,
     username: currentFarmerForm.value.username,
     phoneNumber: currentFarmerForm.value.phoneNumber,
