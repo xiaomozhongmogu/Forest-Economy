@@ -16,9 +16,9 @@ public class RegisterController {
     private UserService userService;
 
     @PostMapping("/register")
-    public Result register(@RequestBody User user) {
+    public Result registerUser(@RequestBody User user) {
         log.info("Registering user {}", user);
-        userService.register(user);
+        userService.registerUser(user);
         return Result.success();
     }
 }

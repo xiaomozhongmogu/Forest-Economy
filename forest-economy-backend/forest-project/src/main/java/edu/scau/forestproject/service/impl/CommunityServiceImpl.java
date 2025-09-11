@@ -22,7 +22,7 @@ public class CommunityServiceImpl implements CommunityService {
 
 
     @Override
-    public PageResult<Post> postPage(int page, int pageSize) {
+    public PageResult<Post> getPostPage(int page, int pageSize) {
         log.info("开始分页，页码:{}, 每页数量:{}", page, pageSize);
         PageHelper.startPage(page, pageSize);
         List<Post> postList = communityMapper.getPostList();
@@ -35,7 +35,7 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public void insert(Post post) {
+    public void createPost(Post post) {
         LocalDateTime createDateTime = LocalDateTime.now();
         communityMapper.insertPost(post, createDateTime);
     }

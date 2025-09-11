@@ -7,7 +7,7 @@ public interface UserService {
 
     LoginInfo login(User user);
 
-    void delete(Integer id);
+    void deleteUser(Integer id);
 
-    void register(User user);
+    void registerUser(User user);
 }

@@ -21,7 +21,7 @@ public class ChatServiceImpl implements ChatService {
 
 
     @Override
-    public Conversation creatConversation(Conversation conversation) {
+    public Conversation createConversation(Conversation conversation) {
         LocalDateTime createDateTime = LocalDateTime.now();
         Random random = new Random();
         int id = random.nextInt();
@@ -31,7 +31,7 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
-    public void creatMessage(Message message) {
+    public void createMessage(Message message) {
         LocalDateTime createDateTime = LocalDateTime.now();
         chatMapper.addMessage(message, createDateTime);
         chatMapper.updateDateTime(message, createDateTime);
