@@ -7,9 +7,9 @@ import java.util.List;
 
 public interface ChatService {
 
-    Conversation creatConversation(Conversation conversation);
+    Conversation createConversation(Conversation conversation);
 
-    void creatMessage(Message message);
+    void createMessage(Message message);
 
     List<Conversation> getConversations(Integer userId, Integer limit);
 

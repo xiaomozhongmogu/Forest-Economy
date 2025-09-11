@@ -15,9 +15,9 @@ public class UserController {
     private UserService userService;
 
     @DeleteMapping("/home")
-    public Result delete(Integer id) {
+    public Result deleteUser(Integer id) {
         log.info("delete user:{}", id);
-        userService.delete(id);
+        userService.deleteUser(id);
         return Result.success();
     }
 

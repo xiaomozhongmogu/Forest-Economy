@@ -22,9 +22,9 @@ public class DataManagementController {
     private DataManagementService dataManagementService;
 
     @GetMapping("/farmerInfo")//农户信息
-    public Result searchUser(UserQueryParam userQueryParam) {
+    public Result getUserPage(UserQueryParam userQueryParam) {
         log.info("User info:{}", userQueryParam);
-        PageResult<User> userPageResult = dataManagementService.userPage(userQueryParam);
+        PageResult<User> userPageResult = dataManagementService.getUserPage(userQueryParam);
         return Result.success(userPageResult);
     }
 
@@ -36,51 +36,51 @@ public class DataManagementController {
     }
 
     @PutMapping("/farmerInfo")
-    public Result editUser(@RequestBody User user) {
+    public Result updateUser(@RequestBody User user) {
         log.info("User info:{}", user);
         dataManagementService.updateUser(user);
         return Result.success();
     }
 
     @GetMapping("/plotInfo")
-    public Result searchCrop(PlotQueryParam plotQueryParam) {
+    public Result getPlotPage(PlotQueryParam plotQueryParam) {
         log.info("Plot info:{}", plotQueryParam);
-        PageResult<ProductionPlot> plotPageResult = dataManagementService.plotPage(plotQueryParam);
+        PageResult<ProductionPlot> plotPageResult = dataManagementService.getPlotPage(plotQueryParam);
         return Result.success(plotPageResult);
     }
 
     @PostMapping("/plotInfo")
-    public Result addPlot(@RequestBody ProductionPlot plot) {
+    public Result createPlot(@RequestBody ProductionPlot plot) {
         log.info("添加地块:{}", plot);
-        dataManagementService.insert(plot);
+        dataManagementService.createPlot(plot);
         return Result.success();
     }
 
     @DeleteMapping("/plotInfo/{id}")
     public Result deletePlot(@PathVariable("id") Integer id) {
         log.info("删除地块id:{}", id);
-        dataManagementService.delete(id);
+        dataManagementService.deletePlot(id);
         return Result.success();
     }
 
     @PutMapping("/plotInfo")
-    public Result editPlot(@RequestBody ProductionPlot productionPlot) {
+    public Result updatePlot(@RequestBody ProductionPlot productionPlot) {
         log.info("Plot info:{}", productionPlot);
         dataManagementService.updatePlot(productionPlot);
         return Result.success();
     }
 
     @GetMapping("/cropInfo")
-    public Result searchCrop(String cropName, Integer page, Integer pageSize) {
+    public Result getCropPage(String cropName, Integer page, Integer pageSize) {
         log.info("Crop info:{}", cropName);
-        PageResult<Crop> cropPageResult = dataManagementService.cropPage(cropName, page, pageSize);
+        PageResult<Crop> cropPageResult = dataManagementService.getCropPage(cropName, page, pageSize);
         return Result.success(cropPageResult);
     }
 
     @GetMapping("/cropInfo/{id}")
-    public Result searchCropDetails(@PathVariable("id") Integer id) {
+    public Result getCropDetails(@PathVariable("id") Integer id) {
         log.info("Crop Detail info:{}", id);
-        List<Crop> cropDetailList = dataManagementService.cropDetails(id);
+        List<Crop> cropDetailList = dataManagementService.getCropDetails(id);
         return Result.success(cropDetailList);
     }
 }
