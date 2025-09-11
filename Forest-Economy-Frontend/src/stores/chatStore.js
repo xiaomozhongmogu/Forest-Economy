@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { getUserConversations } from '@/api/chat'
+import { getUserConversationsApi } from '@/api/chat'
 import { useUserStore } from './userStore'
 
 export const useChatStore = defineStore('chat', () => {
@@ -10,7 +10,7 @@ export const useChatStore = defineStore('chat', () => {
   const fetchUserConversations = async () => {
     if (userStore.isLoggedIn && userStore.userInfo?.id) {
       try {
-        const response = await getUserConversations(userStore.userInfo.id)
+        const response = await getUserConversationsApi(userStore.userInfo.id)
         conversations.value = response.data || []
       } catch (error) {
         console.error('获取聊天记录失败:', error)

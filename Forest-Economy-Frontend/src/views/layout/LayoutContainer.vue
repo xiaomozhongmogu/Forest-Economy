@@ -137,7 +137,7 @@ import {
   Timer,
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/userStore'
-// import { getUserConversations } from '@/api/chat'
+// import { getUserConversationsApi } from '@/api/chat'
 import { useChatStore } from '@/stores/chatStore'
 
 const isCollapse = ref(false)

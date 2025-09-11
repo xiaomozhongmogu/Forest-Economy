@@ -6,7 +6,7 @@ import request from '@/utils/request'
  * 发送消息到现有对话
  * @param {object} messageData - 消息数据对象
  */
-export const postMessage = (messageData) => {
+export const createMessageApi = (messageData) => {
   return request.post('/message', messageData)
 }
 
@@ -14,7 +14,7 @@ export const postMessage = (messageData) => {
  * 创建新对话
  * @param {object} conversationData - 对话数据对象
  */
-export const postConversation = (conversationData) => {
+export const createConversationApi = (conversationData) => {
   return request.post('/conversation', conversationData)
 }
 
@@ -23,7 +23,7 @@ export const postConversation = (conversationData) => {
  * @param {number} userId - 用户ID
  * @param {number} limit - 限制返回数量，默认为5
  */
-export const getUserConversations = (userId, limit = 5) => {
+export const getUserConversationsApi = (userId, limit = 5) => {
   return request.get('/conversations', {
     params: {
       userId,
@@ -36,6 +36,6 @@ export const getUserConversations = (userId, limit = 5) => {
  * 查询对话历史记录
  * @param {number} conversationId - 对话ID
  */
-export const getConversationHistory = (conversationId) => {
+export const getConversationHistoryApi = (conversationId) => {
   return request.get(`/messages/${conversationId}`)
 }
